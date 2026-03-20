@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.cx_inventory_valuation</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="account.res_config_settings_view_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//block[@id='accounting_reports']" position="before">
+                <block title="Inventory Valuation" name="inventory_valuation_setting_container">
+                    <setting string="Inventory Accounting"
+                        help="Default accounts, valuation and cost method for the company. These options can be overridden on each product category.">
+                        <div class="content-group">
+                            <div class="row mt16">
+                                <label for="inventory_valuation" class="col-lg-4 o_light_label"
+                                    string="Inventory Valuation" />
+                                <field name="inventory_valuation" />
+                            </div>
+                            <div class="row mt16">
+                                <label for="inventory_period" class="col-lg-4 o_light_label"
+                                    string="Periodic Valuation" />
+                                <field name="inventory_period" />
+                            </div>
+                            <div class="row mt16">
+                                <label for="cost_method" class="col-lg-4 o_light_label"
+                                    string="Inventory Cost Method" />
+                                <field name="cost_method" />
+                            </div>
+                            <div class="row mt16">
+                                <label for="account_stock_valuation_id"
+                                    class="col-lg-4 o_light_label" string="Valuation Account" />
+                                <field name="account_stock_valuation_id"
+                                    options="{'no_create': True}" />
+                            </div>
+                            <div class="row mt16">
+                                <label for="account_stock_journal_id" class="col-lg-4 o_light_label"
+                                    string="Journal" />
+                                <field name="account_stock_journal_id" options="{'no_create': True}" />
+                            </div>
+                        </div>
+                    </setting>
+                    <setting string="Manufacturing">
+                        <div class="content-group">
+                            <div class="row mt16">
+                                <label for="account_production_wip_account_id"
+                                    class="col-lg-4 o_light_label" string="WIP Account" />
+                                <field name="account_production_wip_account_id"
+                                    options="{'no_create': True}" />
+                            </div>
+                            <div class="row mt16">
+                                <label for="account_production_wip_overhead_account_id"
+                                    class="col-lg-4 o_light_label" string="WIP Overhead Account" />
+                                <field name="account_production_wip_overhead_account_id"
+                                    options="{'no_create': True}" />
+                            </div>
+                        </div>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_report_stock_valuation"
+        name="庫存計價"
+        parent="account.account_reports_management_menu"
+        action="stock_account.action_report_stock_valuation"
+        sequence="10" />
+</odoo>
